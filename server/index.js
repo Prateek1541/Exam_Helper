@@ -45,10 +45,10 @@ app.post('/api/ai/explain', async (req, res) => {
     const aiData = await generateWordData(normalizedWord);
     
     if (aiData) {
-      // 3. Save the AI result to MongoDB permanently
       const newWord = new Word({
         content: normalizedWord,
         meaning: aiData.meaning,
+        hindiMeaning: aiData.hindiMeaning, // MUST ADD THIS LINE
         synonyms: aiData.synonyms,
         antonyms: aiData.antonyms,
         example: aiData.example,

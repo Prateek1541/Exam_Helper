@@ -7,9 +7,16 @@ const generateWordData = async (word) => {
     // UPDATED: Changed model name to gemini-2.5-flash
     const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" }); 
 
-    const prompt = `Provide the meaning, 3 synonyms, 3 antonyms, and 1 example sentence for the English word: "${word}". 
-    Return the response ONLY as a JSON object with these keys: meaning, synonyms, antonyms, example. 
-    Do not include any conversational text or markdown formatting.`;
+    const prompt = `Provide the following for the English word: "${word}":
+1. English Meaning
+2. Hindi Meaning (in Devanagari script)
+3. 3 Synonyms
+4. 3 Antonyms
+5. 1 Example sentence
+6. Parts of speech of word
+
+Return the response ONLY as a JSON object with these keys: 
+meaning, hindiMeaning, synonyms, antonyms, example.`;
 
     const result = await model.generateContent(prompt);
     const response = await result.response;

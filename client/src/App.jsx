@@ -77,7 +77,10 @@ function App() {
                 <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Meaning</h3>
                 <p className="text-lg text-gray-800 mt-1">{wordData.meaning}</p>
               </div>
-
+              <div>
+                <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Hindi Meaning</h3>
+                <p className="text-2xl font-medium text-blue-800 mt-1">{wordData.hindiMeaning}</p>
+              </div>
               <div>
                 <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Example</h3>
                 <p className="text-gray-800 italic border-l-4 border-blue-500 pl-4 mt-2">
